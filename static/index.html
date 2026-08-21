@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💊 MediTracker - Smart Prescription & Medicine Dose Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body data-theme="dark">
+    <!-- Navbar Header -->
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="brand">
+                <span class="brand-icon">💊</span>
+                <div class="brand-text">
+                    <span class="brand-title">MediTracker</span>
+                    <span class="brand-subtitle">Smart Prescription & Dose Adherence</span>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <!-- Guest Actions -->
+                <div id="guestNav" class="auth-buttons">
+                    <button id="openLoginBtn" class="btn btn-outline btn-sm">Log In</button>
+                    <button id="openRegisterBtn" class="btn btn-primary btn-sm">Sign Up</button>
+                </div>
+
+                <!-- Authenticated User Actions -->
+                <div id="userNav" class="user-menu hidden">
+                    <button id="notificationsBtn" class="icon-btn relative" title="Reminders & Notifications">
+                        🔔
+                        <span id="notifBadge" class="badge-dot hidden"></span>
+                    </button>
+                    <div id="notifDropdown" class="notif-dropdown hidden">
+                        <div class="notif-header">Reminders & Alerts</div>
+                        <div id="notifList" class="notif-list">No new reminders.</div>
+                    </div>
+
+                    <button id="themeToggle" class="icon-btn" title="Toggle Theme">🌙</button>
+                    <span id="userGreeting" class="user-greeting">Hi, Patient</span>
+                    <button id="logoutBtn" class="btn btn-secondary btn-sm">Log Out</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- HERO / GUEST SECTION -->
+        <section id="guestHero" class="guest-hero-section">
+            <div class="hero-card">
+                <div class="hero-badge">Healthcare & Adherence Management</div>
+                <h1>Never Miss a Dose Again.</h1>
+                <p>Track your active prescriptions, monitor daily dosages, receive low-inventory alerts, and keep a clean medication adherence history.</p>
+                <div class="hero-actions">
+                    <button id="heroRegisterBtn" class="btn btn-primary btn-lg">Create Free Account</button>
+                    <button id="heroDemoLoginBtn" class="btn btn-secondary btn-lg">⚡ Try Demo Account</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- AUTHENTICATED DASHBOARD -->
+        <section id="appDashboard" class="dashboard-section hidden">
+            <!-- Top Summary Analytics Bar -->
+            <div class="analytics-grid">
+                <div class="stat-card">
+                    <div class="stat-icon bg-cyan">💊</div>
+                    <div class="stat-info">
+                        <span class="stat-val" id="statActiveMeds">0</span>
+                        <span class="stat-lbl">Active Prescriptions</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon bg-emerald">✅</div>
+                    <div class="stat-info">
+                        <span class="stat-val" id="statDosesToday">0</span>
+                        <span class="stat-lbl">Doses Taken Today</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon bg-purple">📊</div>
+                    <div class="stat-info">
+                        <span class="stat-val" id="statAdherence">100%</span>
+                        <span class="stat-lbl">Adherence Score</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon bg-amber">⚠️</div>
+                    <div class="stat-info">
+                        <span class="stat-val" id="statLowStock">0</span>
+                        <span class="stat-lbl">Low Stock Alerts</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Action Toolbar -->
+            <div class="dashboard-toolbar">
+                <div class="toolbar-left">
+                    <h2>My Prescriptions</h2>
+                    <span class="toolbar-subtitle">Tracked medications and daily schedule</span>
+                </div>
+                <div class="toolbar-right">
+                    <button id="openAddMedicineBtn" class="btn btn-primary">
+                        ➕ Add Medication
+                    </button>
+                    <button id="seedDemoBtn" class="btn btn-secondary btn-sm" title="Seed sample prescriptions">
+                        🧪 Demo Data
+                    </button>
+                    <button id="exportCsvBtn" class="btn btn-outline btn-sm" title="Export full report to CSV">
+                        📄 Export CSV
+                    </button>
+                </div>
+            </div>
+
+            <!-- Medicines Cards Grid -->
+            <div id="medicinesGrid" class="medicines-grid">
+                <div class="empty-state">
+                    <span class="empty-icon">💊</span>
+                    <h3>No prescriptions tracked yet</h3>
+                    <p>Click "Add Medication" to track your first medicine dosage and frequency.</p>
+                </div>
+            </div>
+
+            <!-- Dose History Logs Section -->
+            <div class="history-section">
+                <div class="history-header">
+                    <h3>🕒 Recent Dose History & Audit Log</h3>
+                    <button id="refreshLogsBtn" class="btn-link">🔄 Refresh</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Medicine</th>
+                                <th>Dosage</th>
+                                <th>Timestamp</th>
+                                <th>Status</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logsTableBody">
+                            <tr><td colspan="5" class="text-center text-muted">No dose logs recorded yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ADD / EDIT MEDICINE MODAL -->
+    <div id="medicineModal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <button class="modal-close" id="closeMedModalBtn">&times;</button>
+            <div class="modal-header">
+                <h3 id="medModalTitle">Add New Prescription</h3>
+                <p class="form-subtext">Enter medicine name, dosage, frequency, and instructions</p>
+            </div>
+            <form id="medicineForm">
+                <input type="hidden" id="medEditId" value="">
+
+                <div class="form-group">
+                    <label>Medicine Name *</label>
+                    <input type="text" id="medNameInput" placeholder="e.g. Amoxicillin, Ibuprofen, Metformin" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="medCategoryInput">
+                            <option value="Tablet">Tablet</option>
+                            <option value="Capsule">Capsule</option>
+                            <option value="Syrup">Syrup</option>
+                            <option value="Drops">Drops</option>
+                            <option value="Injection">Injection</option>
+                            <option value="Inhaler">Inhaler</option>
+                            <option value="Supplements">Supplements / Vitamins</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Dosage Amount *</label>
+                        <input type="text" id="medDosageAmountInput" placeholder="e.g. 500, 10, 1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Dosage Unit *</label>
+                        <select id="medDosageUnitInput">
+                            <option value="mg">mg</option>
+                            <option value="tablet">tablet(s)</option>
+                            <option value="ml">ml</option>
+                            <option value="drops">drops</option>
+                            <option value="puffs">puffs</option>
+                            <option value="IU">IU</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Frequency *</label>
+                        <select id="medFrequencyInput">
+                            <option value="Once daily">Once daily</option>
+                            <option value="Twice a day">Twice a day (Every 12h)</option>
+                            <option value="3 times a day">3 times a day (Every 8h)</option>
+                            <option value="4 times a day">4 times a day (Every 6h)</option>
+                            <option value="Every 8 hours">Every 8 hours</option>
+                            <option value="As needed">As needed (PRN)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Times of Day (HH:MM)</label>
+                        <input type="text" id="medTimesInput" placeholder="e.g. 08:00, 16:00, 22:00" value="08:00">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Pill Inventory Count</label>
+                        <input type="number" id="medStockInput" min="0" value="30">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Low Stock Warning Threshold</label>
+                        <input type="number" id="medLowStockInput" min="1" value="5">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Instructions & Doctor Notes</label>
+                    <textarea id="medInstructionsInput" rows="2" placeholder="e.g. Take with food. Avoid dairy for 2 hours."></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelMedModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveMedBtn">Save Prescription</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- AUTH MODAL (LOGIN & REGISTER) -->
+    <div id="authModal" class="modal-backdrop hidden">
+        <div class="modal-card modal-sm">
+            <button class="modal-close" id="closeAuthModalBtn">&times;</button>
+            
+            <!-- Login Form -->
+            <div id="loginSection">
+                <div class="modal-header">
+                    <h3>Log In to MediTracker</h3>
+                    <p class="form-subtext">Access your personal prescription dashboard</p>
+                </div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Log In</button>
+                    <div class="form-footer-switch">
+                        Don't have an account? <a href="#" id="switchToRegister">Sign Up</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerSection" class="hidden">
+                <div class="modal-header">
+                    <h3>Create an Account</h3>
+                    <p class="form-subtext">Start tracking your medicine dosages securely</p>
+                </div>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="regFullName" placeholder="Jane Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="regEmail" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="regPassword" placeholder="Min. 6 characters" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                    <div class="form-footer-switch">
+                        Already have an account? <a href="#" id="switchToLogin">Log In</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
